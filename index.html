@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liz Fraser — Product Marketing Portfolio</title>
+<style>
+  :root {
+    --ink:          #0F1923;
+    --paper:        #F7F9FC;
+    --accent:       #28BAA6;
+    --meta:         #6B7C8D;
+    --rule:         #E2E8EE;
+    --body-text:    #2A3A46;
+    --accent-wash:  rgba(40, 186, 166, 0.08);
+    --max-w:        680px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    padding: 56px 24px 52px;
+  }
+
+  .header-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  .header-name {
+    font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    font-size: clamp(2rem, 6vw, 2.9rem);
+    font-weight: normal;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 8px;
+    text-wrap: balance;
+  }
+
+  .header-role {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  .header-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    font-size: 0.84rem;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .header-contact a {
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .header-contact a:hover,
+  .header-contact a:focus { color: var(--accent); }
+
+  /* ── MAIN ── */
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 56px 24px 88px;
+  }
+
+  .intro {
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: var(--body-text);
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
+    margin-bottom: 64px;
+  }
+
+  /* ── ENTRIES ── */
+  .entry {
+    margin-bottom: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .entry:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .entry-eyebrow {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 11px;
+  }
+
+  .entry-title {
+    font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    font-size: clamp(1.35rem, 4vw, 1.7rem);
+    font-weight: normal;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 6px;
+    text-wrap: balance;
+  }
+
+  .entry-meta {
+    font-size: 0.81rem;
+    color: var(--meta);
+    margin-bottom: 28px;
+  }
+  .entry-meta span + span::before { content: " \00B7 "; }
+
+  /* ── SECTION BLOCKS ── */
+  .block { margin-bottom: 24px; }
+
+  .block-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--meta);
+    margin-bottom: 7px;
+  }
+
+  .block p,
+  .block ul {
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: var(--body-text);
+  }
+
+  .block ul { padding-left: 17px; }
+  .block ul li { margin-bottom: 4px; }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--accent-wash);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin: 24px 0;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--body-text);
+  }
+
+  /* ── OUTCOMES ── */
+  .outcomes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .outcome-chip {
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 7px 15px;
+  }
+
+  /* ── LINKS ── */
+  .link-rows { margin-top: 4px; }
+
+  .link-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 8px;
+    font-size: 0.87rem;
+  }
+
+  .link-row-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--meta);
+    white-space: nowrap;
+    min-width: 154px;
+    flex-shrink: 0;
+  }
+
+  .link-row a {
+    color: var(--body-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    transition: color 0.15s, border-color 0.15s;
+    word-break: break-all;
+  }
+  .link-row a:hover,
+  .link-row a:focus {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* ── NOTE ── */
+  .note {
+    font-size: 0.82rem;
+    color: var(--meta);
+    font-style: italic;
+    margin-top: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 36px 24px;
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 540px) {
+    header { padding: 40px 20px 36px; }
+    main { padding: 44px 20px 64px; }
+    .link-row { flex-direction: column; gap: 3px; }
+    .link-row-label { min-width: unset; }
+    .outcomes { flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1 class="header-name">Liz Fraser</h1>
+    <div class="header-role">Product Marketing</div>
+    <div class="header-contact">
+      <a href="mailto:lizfraser40@gmail.com">lizfraser40@gmail.com</a>
+      <span>(508) 789-9756</span>
+      <a href="https://linkedin.com/in/elizabeth-glivinski" target="_blank" rel="noopener">linkedin.com/in/elizabeth-glivinski</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <p class="intro">Product marketing, for me, is general management: owning the P&amp;L, the channel mix, the positioning, and the team — then directing the content and creative that brings it all to market. The work below reflects three distinct chapters of that approach. Each entry describes the strategic scope I owned, not just the deliverable I produced.</p>
+
+  <!-- ── ENTRY 1 ── -->
+  <section class="entry">
+    <div class="entry-eyebrow">Developer Platform + SDK Marketing</div>
+    <h2 class="entry-title">NearSky Smart City Platform</h2>
+    <div class="entry-meta">
+      <span>CIMCON Lighting / Quantella (Cisco)</span>
+      <span>2018–2021</span>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Strategic Scope</div>
+      <p>Led positioning, go-to-market strategy, and channel execution for the NearSky Platform, a developer-facing IoT and data infrastructure product targeting city governments and application developers. Owned developer partner recruitment, SDK ecosystem growth, partner enablement, and technical content programs across three progressive roles — from building the foundational partner function to directing the full product marketing organization. Scaled the developer partner ecosystem to hundreds of SDK partners across international markets.</p>
+    </div>
+
+    <div class="callout">
+      NearSky was an IoT sensing platform that helped cities collect, aggregate, and analyze real-world environmental data: flood sensing, air quality monitoring, hyper-local weather measurement, traffic analytics, and infrastructure resilience. The challenge was translating a technically complex, multi-component platform into narratives that worked simultaneously for government procurement officers, application developers, and enterprise technology partners — each with different fluency and different buying criteria.
+    </div>
+
+    <div class="block">
+      <div class="block-label">Platform Architecture Covered</div>
+      <ul>
+        <li>Open REST-based SDK enabling 3rd party application development and cloud platform integration</li>
+        <li>Edge computing architecture for local data processing and multi-sensor aggregation</li>
+        <li>Multi-protocol communications: Wi-Fi, Bluetooth, LTE/cellular, Power over Ethernet, RS-485</li>
+        <li>NIST-compliant multilayer security for devices, data, and network</li>
+        <li>Visualization and analytics layer for non-technical government operators</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Sample</div>
+      <div class="link-rows">
+        <div class="link-row">
+          <span class="link-row-label">Technical data sheet</span>
+          <a href="https://cdn2.hubspot.net/hubfs/4234992/Brochure/StreetVibe.pdf" target="_blank" rel="noopener">NearSky StreetVibe Platform Overview (PDF)</a>
+        </div>
+      </div>
+      <p class="note">This is a foundational technical overview — an accurate reflection of the technical depth and multi-audience translation the role required. More polished assets from this engagement are available upon request.</p>
+    </div>
+  </section>
+
+  <!-- ── ENTRY 2 ── -->
+  <section class="entry">
+    <div class="entry-eyebrow">Consumer Storytelling at Scale</div>
+    <h2 class="entry-title">EnergySage Homepage + Video Scripts</h2>
+    <div class="entry-meta">
+      <span>EnergySage / Schneider Electric</span>
+      <span>2021–Present</span>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Strategic Scope</div>
+      <p>Own the positioning and messaging architecture for EnergySage.com, the nation's largest clean energy marketplace. Responsible for homepage copy strategy, product page copy, video scripts, and the overall message hierarchy guiding millions of annual visitors through a complex, multi-product clean energy decision. Manage messaging across solar, home battery, EV charging, heat pump, and electricity plan products — serving B2C, B2B, and B2B2C audiences simultaneously, without fragmenting the brand.</p>
+    </div>
+
+    <div class="callout">
+      The core challenge: making high-consideration, technically complex products feel accessible without sacrificing credibility — across a product portfolio that keeps expanding. The homepage and video scripts below reflect a positioning framework built to serve multiple product lines while maintaining a consistent brand voice and clear user journey.
+    </div>
+
+    <div class="block">
+      <div class="block-label">Samples</div>
+      <div class="link-rows">
+        <div class="link-row">
+          <span class="link-row-label">Homepage</span>
+          <a href="https://www.energysage.com" target="_blank" rel="noopener">energysage.com</a>
+        </div>
+        <div class="link-row">
+          <span class="link-row-label">Home Solar page</span>
+          <a href="https://www.energysage.com/shop/home-solar/" target="_blank" rel="noopener">energysage.com/shop/home-solar</a>
+        </div>
+        <div class="link-row">
+          <span class="link-row-label">Video — Solar Marketplace</span>
+          <a href="https://www.youtube.com/watch?v=Zt4671A99J4" target="_blank" rel="noopener">youtube.com/watch?v=Zt4671A99J4</a>
+        </div>
+        <div class="link-row">
+          <span class="link-row-label">Video — Community Solar</span>
+          <a href="https://www.youtube.com/watch?v=ymnuAwqKUI0" target="_blank" rel="noopener">youtube.com/watch?v=ymnuAwqKUI0</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ENTRY 3 ── -->
+  <section class="entry">
+    <div class="entry-eyebrow">AI-Enabled Product Launch Leadership</div>
+    <h2 class="entry-title">Home Electrical Services Launch</h2>
+    <div class="entry-meta">
+      <span>Schneider Electric</span>
+      <span>2025–Present</span>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Strategic Scope</div>
+      <p>Led the full go-to-market for Home Electrical Services (HES), Schneider Electric's AI-enabled home services platform, from product-market fit definition through soft launch. Owned positioning, consumer and trade messaging, pricing guidance, partner enablement for the Qmerit distribution partnership, consumer research programs (NPS, CSAT), channel budget allocation, and P&amp;L reporting. Coordinated across Product, Engineering, Partnerships, and Sales to launch on a compressed timeline.</p>
+    </div>
+
+    <div class="callout">
+      HES required a GTM that worked at every level simultaneously: consumer-facing simplicity for a new category of home service, technical credibility for service provider partners, and a strategic narrative for executive and investor audiences. This is the fullest expression of the product marketing GM role — every workstream running in parallel, owned by one function.
+    </div>
+
+    <div class="block">
+      <div class="block-label">Outcomes</div>
+      <div class="outcomes">
+        <div class="outcome-chip">Consumer NPS&nbsp;88</div>
+        <div class="outcome-chip">Year-2 Revenue Target&nbsp;$4M</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">Live Platform</div>
+      <div class="link-rows">
+        <div class="link-row">
+          <span class="link-row-label">HES pilot</span>
+          <a href="https://electrification.qmerit.com" target="_blank" rel="noopener">electrification.qmerit.com</a>
+        </div>
+      </div>
+      <p class="note">Launch assets — positioning documents, partner playbooks, and enablement materials — were developed under NDA and are available to discuss in detail during an interview.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Additional writing samples, presentation decks, and competitive positioning frameworks available upon request.<br>
+  <a href="mailto:lizfraser40@gmail.com">lizfraser40@gmail.com</a>
+</footer>
+
+</body>
+</html>
